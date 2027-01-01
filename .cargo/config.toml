@@ -1,0 +1,25 @@
+[build]
+# 默认目标：初代 ESP32（Xtensa）。其余芯片请用 scripts/build.sh <chip> 切换
+target = "xtensa-esp32-espidf"
+
+[target.'cfg(target_os = "espidf")']
+linker = "ldproxy"
+# `cargo run` / `scripts/flash.sh` 时通过 espflash 烧录并打开串口监控：
+# - 使用双 OTA 分区表（与 partitions.csv 一致），并擦除 otadata 让新烧录固件从 ota_0 启动
+# - scripts/flash.sh 还会追加项目构建的 bootloader（含回滚配置）
+runner = "espflash flash --monitor --partition-table partitions.csv --erase-parts otadata"
+rustflags = ["--cfg", "espidf_time64"]
+
+[unstable]
+# ESP32 目标的 std 由 build-std 按目标即时编译
+build-std = ["std", "panic_abort"]
+
+[env]
+# 默认芯片为 ESP32；脚本会用环境变量 MCU=<chip> 覆盖它（实际环境变量优先于配置）
+MCU = "esp32"
+ESP_IDF_VERSION = "v5.5.5"
+# ESP-IDF 及工具装到项目内 .embuild/ 目录，便于整体清理
+ESP_IDF_TOOLS_INSTALL_DIR = "workspace"
+# 把工程根目录的 partitions.csv 复制到 ESP-IDF 的 CMake 构建目录（out/）作为自定义分区表
+ESP_IDF_GLOB_CFG_BASE = { value = ".", relative = true }
+ESP_IDF_GLOB_CFG_FILES = "partitions.csv"

@@ -1,0 +1,7 @@
+/target
+/.embuild
+/Cargo.lock
+/sdkconfig
+/sdkconfig.old
+# 由 scripts/firmware.sh 生成的烧录/OTA 镜像（可再生成，不入库）
+/firmware

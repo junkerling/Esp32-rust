@@ -1,0 +1,8 @@
+# 双 OTA 分区表（适配 4MB Flash，oota_0/ota_1 各 1.8125MB）
+# 由 .cargo/config.toml 的 ESP_IDF_GLOB_CFG_* 复制进 ESP-IDF 构建目录并启用为自定义分区表。
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x6000,
+otadata,  data, ota,     0xf000,   0x2000,
+phy_init, data, phy,     0x11000,  0x1000,
+ota_0,    app,  ota_0,   0x20000,  0x1D0000,
+ota_1,    app,  ota_1,   0x1F0000, 0x1D0000,

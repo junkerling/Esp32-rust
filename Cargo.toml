@@ -1,0 +1,27 @@
+[package]
+name = "esp32-rust"
+version = "0.1.0"
+edition = "2021"
+resolver = "2"
+rust-version = "1.82"
+
+[[bin]]
+name = "esp32-rust"
+harness = false # 不使用 cargo 内置测试框架，避免 rust-analyzer 报错
+
+[profile.release]
+opt-level = "s" # 固件体积优先
+
+[profile.dev]
+debug = true
+opt-level = "z" # 默认 dev 也用体积优化，否则固件容易超过分区大小
+
+[dependencies]
+log = "0.4"
+# ESP-IDF 的 std 封装：日志、临界区、embassy 时间驱动等
+esp-idf-svc = { version = "0.54", features = ["critical-section", "embassy-time-driver", "embassy-sync"] }
+# 启用 embassy-time 的 generic-queue-8，为 embassy-time-queue-utils 提供定时器队列实现（链接所需）
+embassy-time = { version = "0.5", features = ["generic-queue-8"] }
+
+[build-dependencies]
+embuild = "0.33.7"
